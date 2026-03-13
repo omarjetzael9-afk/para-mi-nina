@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Ti 🖤</title>
+
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#1a0000,#000);
+font-family:'UnifrakturCook', cursive;
+overflow:hidden;
+color:white;
+}
+
+.app{
+width:95vw;
+max-width:420px;
+height:90vh;
+background:#0b0000;
+border-radius:25px;
+box-shadow:0 0 25px red;
+overflow:hidden;
+position:relative;
+}
+
+.fondo{
+position:absolute;
+width:100%;
+height:100%;
+background:url("https://images.unsplash.com/photo-1508020963102-c6c723be5764") center/cover;
+opacity:0.25;
+}
+
+.pantalla{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+box-sizing:border-box;
+}
+
+.oculto{
+display:none;
+}
+
+h1{
+color:#ff0033;
+font-size:28px;
+text-shadow:0 0 10px red;
+}
+
+p{
+font-family:'Great Vibes', cursive;
+font-size:24px;
+}
+
+button{
+width:140px;
+padding:14px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#continuar{
+background:#8b0000;
+color:white;
+}
+
+#si{
+background:#b3003c;
+color:white;
+}
+
+#no{
+background:#111;
+color:white;
+position:absolute;
+}
+
+.corazon{
+position:absolute;
+font-size:22px;
+animation:caer 6s linear infinite;
+}
+
+@keyframes caer{
+0%{transform:translateY(-100px)}
+100%{transform:translateY(100vh)}
+}
+
+.bat{
+position:absolute;
+font-size:22px;
+animation:batFly 10s linear infinite;
+opacity:0.8;
+}
+
+@keyframes batFly{
+0%{transform:translateX(-50px)}
+100%{transform:translateX(110vw)}
+}
+
+.contador{
+position:absolute;
+top:10px;
+width:100%;
+text-align:center;
+font-family:'Great Vibes';
+font-size:20px;
+color:#ff5c8a;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+<source src="primeravez.mp3" type="audio/mpeg">
+</audio>
+
+<div class="app">
+
+<div class="fondo"></div>
+
+<div class="contador" id="contador"></div>
+
+<!-- INICIO -->
+
+<div id="inicio" class="pantalla">
+
+<h1>Para mi niña de ojos bonitos 🖤</h1>
+
+<p>“Eres lo más bonito que me ha pasado en la vida y espero estar contigo para siempre.” ❤️</p>
+
+<button id="continuar">Continuar</button>
+
+</div>
+
+<!-- PREGUNTA -->
+
+<div id="pregunta" class="pantalla oculto">
+
+<h1>¿Quieres volver a ser mi novia?</h1>
+
+<button id="si">Sí ❤️</button>
+<button id="no">No</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div id="final" class="pantalla oculto">
+
+<h1>Sabía que dirías que sí ❤️</h1>
+
+<p>Prometo cambiar y hacer todo lo posible para que estemos juntos y gracias por que nunca me dejaste
+    de amar y por dejarme ser tu niño menso otra vez !TE AMO MUCHOOOO 🖤¡</p>
+
+</div>
+
+</div>
+
+<script>
+
+const inicio=document.getElementById("inicio")
+const pregunta=document.getElementById("pregunta")
+const final=document.getElementById("final")
+const botonNo=document.getElementById("no")
+const botonSi=document.getElementById("si")
+const musica=document.getElementById("musica")
+
+document.getElementById("continuar").onclick=()=>{
+
+musica.play()
+
+inicio.classList.add("oculto")
+pregunta.classList.remove("oculto")
+
+}
+
+/* BOTON NO ESCAPA */
+
+function mover(){
+
+const x=Math.random()*250
+const y=Math.random()*400
+
+botonNo.style.left=x+"px"
+botonNo.style.top=y+"px"
+
+}
+
+botonNo.addEventListener("mouseover",mover)
+botonNo.addEventListener("touchstart",mover)
+botonNo.addEventListener("click",mover)
+
+/* aceptar */
+
+botonSi.onclick=()=>{
+
+pregunta.classList.add("oculto")
+final.classList.remove("oculto")
+
+lluvia()
+
+}
+
+/* lluvia de corazones */
+
+function lluvia(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div")
+
+heart.className="corazon"
+heart.innerHTML=Math.random()>0.5?"❤️":"🌹"
+
+heart.style.left=Math.random()*100+"%"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+},250)
+
+}
+
+/* murciélagos */
+
+setInterval(()=>{
+
+const bat=document.createElement("div")
+
+bat.className="bat"
+bat.innerHTML="🦇"
+
+bat.style.top=Math.random()*80+"%"
+
+document.body.appendChild(bat)
+
+setTimeout(()=>bat.remove(),10000)
+
+},4000)
+
+/* contador */
+
+const inicioAmor=new Date("2024-11-30")
+
+function actualizarContador(){
+
+const ahora=new Date()
+
+const diff=ahora-inicioAmor
+
+const dias=Math.floor(diff/(1000*60*60*24))
+
+document.getElementById("contador").innerHTML=
+"🖤 "+dias+" días pensando en ti"
+
+}
+
+setInterval(actualizarContador,1000)
+
+</script>
+
+</body>
+</html>
